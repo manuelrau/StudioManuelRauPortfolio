@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "postinstall": "playwright install chromium",
     "build": "vite build",
     "postbuild": "node scripts/prerender.mjs",
     "lint": "eslint .",
