@@ -2,11 +2,27 @@
 
 > Manuel Rau ist Freelance UX/UI & Motion Designer aus Deutschland. Schwerpunkte: Branding, App-Design und Motion Concepts für Agenturen und Startups.
 
+## Über
+
+Manuel Rau arbeitet als selbstständiger UX/UI- und Motion-Designer mit Sitz in Deutschland. Er unterstützt Agenturen und Startups bei Branding-Projekten, App-Design und der Entwicklung von Motion-Design-Konzepten – von der ersten Idee bis zum fertigen, animierten Interface. Der Fokus liegt auf klarer, nutzerzentrierter Gestaltung kombiniert mit durchdachter Bewegung (Motion Design), um digitale Produkte verständlicher und hochwertiger wirken zu lassen.
+
+Typische Leistungen:
+- UX/UI-Design für Web- und Mobile-Apps
+- Branding und visuelle Identität
+- Motion-Design-Konzepte und Interface-Animationen
+- Zusammenarbeit mit Agenturen und Startup-Teams als Freelancer
+
 ## Seiten
 
-- [Startseite](https://manuelrau.studio/de-de): Übersicht über Studio Manuel Rau
+- [Startseite](https://manuelrau.studio/de-de): Überblick über Studio Manuel Rau, Leistungen und Portfolio-Einstieg
 - [Über Manuel Rau](https://manuelrau.studio/de-de/about): Hintergrund, Skills und Arbeitsweise
 - [Projekte & Artikel](https://manuelrau.studio/de-de/index): Übersicht aller Projekte und Case Studies
 - [Impressum](https://manuelrau.studio/de-de/imprint): Rechtliche Angaben
 
-English version available at https://manuelrau.studio/en
+## Sprachen
+
+Diese Seite ist zweisprachig verfügbar: Deutsch unter https://manuelrau.studio/de-de und Englisch unter https://manuelrau.studio/en (gleiche Struktur, gleiche Inhalte in jeweiliger Sprache).
+
+## Kontakt
+
+Anfragen für Freelance-Projekte bitte über die Kontaktmöglichkeit im Footer jeder Seite auf https://manuelrau.studio. oder email: hey@manuelrau.studio
