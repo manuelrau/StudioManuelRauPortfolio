@@ -5,7 +5,6 @@ import {animate, stagger} from "motion";
 
 const Image = ({story}) => {
     const wrapperRefs = useRef([]);
-    const videoRefs = useRef([]);
 
     useEffect(() => {
         const onScroll = () => {
@@ -13,17 +12,12 @@ const Image = ({story}) => {
             const startTrigger = viewportHeight * 0.9; // Effekt startet wenn Element 10% sichtbar
             const range = viewportHeight * 0.4;        // Effekt läuft über 40% des Viewports
 
-            wrapperRefs.current.forEach((el, i) => {
+            wrapperRefs.current.forEach((el) => {
                 if (!el) return;
                 const rect = el.getBoundingClientRect();
                 const progress = Math.max(0, Math.min((startTrigger - rect.top) / range, 1));
                 el.style.transform = `scale(${0.9 + 0.1 * progress})`; // Größe des videos
                 el.style.transformOrigin = 'center center';
-
-                const videoEl = videoRefs.current[i];
-                if (videoEl) {
-                    videoEl.style.borderRadius = `${Math.round(16 * progress)}px`;
-                }
             });
         };
         window.addEventListener('scroll', onScroll, { passive: true });
@@ -90,7 +84,6 @@ const Image = ({story}) => {
                             <WrapperComponent ref={el => wrapperRefs.current[i] = el}>
                                 <Video
                                     key={i}
-                                    ref={el => videoRefs.current[i] = el}
                                     autoPlay
                                     muted
                                     loop

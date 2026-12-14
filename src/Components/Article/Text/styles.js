@@ -118,6 +118,9 @@ export const Wrapp = styled.div`
 
     @media (max-width: 768px) {
         display: block;
-        padding: 0;
+    }
+    
+    @media (max-width: 480px) {
+        padding: 40px 0 60px 0; 
     }
 `
