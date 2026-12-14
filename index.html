@@ -5,25 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!--
-      Statischer Fallback-Content: react-helmet-async überschreibt Title/Description/OG
-      pro Route, sobald JS lädt. Crawler ohne JS-Rendering (u.a. einige AI-Bots wie
-      GPTBot/PerplexityBot) sehen nur diesen Stand, deshalb sind hier plausible
-      Default-Werte statt Platzhalter hinterlegt.
+      Kein statischer Title/Description/OG/JSON-LD-Fallback mehr hier: jede Route setzt
+      ihre eigenen Tags über die SEO-Komponente (react-helmet-async), und scripts/prerender.mjs
+      snapshotted jede Route nach dem Build zu echtem statischem HTML. Doppelte Tags in
+      index.html würden sich sonst mit den Helmet-Tags im Snapshot überlagern.
     -->
-    <title>Studio Manuel Rau – UX/UI & Motion Design | Freelance Designer</title>
-    <meta name="description" content="Manuel Rau – Freelance UX/UI & Motion Designer aus Deutschland. Branding, App-Design und Motion Concepts für Agenturen und Startups." />
     <meta name="robots" content="index, follow" />
-
-    <meta property="og:title" content="Studio Manuel Rau – UX/UI & Motion Design | Freelance Designer" />
-    <meta property="og:description" content="Manuel Rau – Freelance UX/UI & Motion Designer aus Deutschland. Branding, App-Design und Motion Concepts für Agenturen und Startups." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://manuelrau.studio/" />
-    <meta property="og:image" content="https://manuelrau.studio/apple-touch-icon.png" />
-    <meta property="og:site_name" content="Studio Manuel Rau" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Studio Manuel Rau – UX/UI & Motion Design | Freelance Designer" />
-    <meta name="twitter:description" content="Manuel Rau – Freelance UX/UI & Motion Designer aus Deutschland. Branding, App-Design und Motion Concepts für Agenturen und Startups." />
-    <meta name="twitter:image" content="https://manuelrau.studio/apple-touch-icon.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,23 +19,6 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="canonical" href="https://manuelrau.studio/" />
-
-    <!-- Statisches JSON-LD, damit auch nicht-JS-Crawler (relevant für GEO/AI-Answer-Engines)
-         grundlegende Informationen zur Person/Organisation erhalten. -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Manuel Rau",
-        "jobTitle": "UX/UI & Motion Designer",
-        "url": "https://manuelrau.studio",
-        "worksFor": {
-          "@type": "Organization",
-          "name": "Studio Manuel Rau",
-          "url": "https://manuelrau.studio"
-        }
-      }
-    </script>
   </head>
   <body>
     <div id="root"></div>
