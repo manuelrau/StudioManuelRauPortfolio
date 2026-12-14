@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <url>
+    <loc>https://manuelrau.studio/de-de</loc>
+    <xhtml:link rel="alternate" hreflang="de-de" href="https://manuelrau.studio/de-de" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://manuelrau.studio/en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://manuelrau.studio/en" />
+  </url>
+  <url>
+    <loc>https://manuelrau.studio/en</loc>
+    <xhtml:link rel="alternate" hreflang="de-de" href="https://manuelrau.studio/de-de" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://manuelrau.studio/en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://manuelrau.studio/en" />
+  </url>
+
+  <url>
+    <loc>https://manuelrau.studio/de-de/about</loc>
+    <xhtml:link rel="alternate" hreflang="de-de" href="https://manuelrau.studio/de-de/about" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://manuelrau.studio/en/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://manuelrau.studio/en/about" />
+  </url>
+  <url>
+    <loc>https://manuelrau.studio/en/about</loc>
+    <xhtml:link rel="alternate" hreflang="de-de" href="https://manuelrau.studio/de-de/about" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://manuelrau.studio/en/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://manuelrau.studio/en/about" />
+  </url>
+
+  <url>
+    <loc>https://manuelrau.studio/de-de/index</loc>
+    <xhtml:link rel="alternate" hreflang="de-de" href="https://manuelrau.studio/de-de/index" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://manuelrau.studio/en/index" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://manuelrau.studio/en/index" />
+  </url>
+  <url>
+    <loc>https://manuelrau.studio/en/index</loc>
+    <xhtml:link rel="alternate" hreflang="de-de" href="https://manuelrau.studio/de-de/index" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://manuelrau.studio/en/index" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://manuelrau.studio/en/index" />
+  </url>
+
+  <url>
+    <loc>https://manuelrau.studio/de-de/imprint</loc>
+    <xhtml:link rel="alternate" hreflang="de-de" href="https://manuelrau.studio/de-de/imprint" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://manuelrau.studio/en/imprint" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://manuelrau.studio/en/imprint" />
+  </url>
+  <url>
+    <loc>https://manuelrau.studio/en/imprint</loc>
+    <xhtml:link rel="alternate" hreflang="de-de" href="https://manuelrau.studio/de-de/imprint" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://manuelrau.studio/en/imprint" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://manuelrau.studio/en/imprint" />
+  </url>
+
+</urlset>
