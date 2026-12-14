@@ -54,7 +54,7 @@ export const Wrapper = styled.div`
     flex-direction: column;
     position: relative;
     width: 100%;
-    border-bottom: 1px solid black;
+    border-bottom: 1px solid var(--color-text-primary);
     justify-content: space-between;
 
     &:last-child {
