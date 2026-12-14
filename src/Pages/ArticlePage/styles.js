@@ -51,6 +51,10 @@ export const ArticleSidebar = styled.div`
         order: 0;
         width: 100%;
     }
+    
+    @media (max-width: 480px) {
+        margin-bottom: 60px;
+    }
 `
 export const WrapperTags = styled.div`
     display: flex;

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect} from 'react';
 import {
     Wrapper,
     Group,
@@ -10,6 +10,7 @@ import {
     Tag,
 } from "./styles.js";
 import TagsBlock from "../../Tags/index.jsx";
+import {animate, stagger} from "motion";
 
 const formatDate = (datum) => {
     const date = new Date(datum);
@@ -21,8 +22,21 @@ const formatDate = (datum) => {
 
 const InformationBlock = ({ blok, tagsBlok }) => {
 
+    useEffect(() => {
+        if (!blok && !tagsBlok) return;
+        animate(
+            ".container-animate",
+            { opacity: [0, 1], y: [50, 0] },
+            {
+                delay: stagger(0.1),
+                duration: 1.0,
+                easing: "ease-in"
+            }
+        );
+    }, [blok, tagsBlok]);
+
     return (
-        <Wrapper>
+        <Wrapper className="container-animate">
             {blok?.Headline01 && (
                 <Group>
                     <TagsHeadline>{blok.Headline01}</TagsHeadline>
