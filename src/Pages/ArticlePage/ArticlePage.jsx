@@ -12,6 +12,8 @@ import Images from "../../Components/Article/Image/index.jsx";
 import InformationBlock from "../../Components/Article/InformationBlock/index.jsx";
 import Breadcrumb from "../../Components/Breadcrumb/index.jsx";
 import {useStoryblokfetch} from "../../Hook/useStoryblokfetch.jsx";
+import SEO from "../../Components/SEO/index.jsx";
+import { SITE_URL, extractPlainText } from "../../lib/seo.js";
 
 export default function ArticlePage() {
     const { slug, lang } = useParams(); // Sprache + Artikel-Slug aus der URL
@@ -56,9 +58,53 @@ export default function ArticlePage() {
     const tagsBlok = contentBloks.find((blok) => blok.component === "Tags");
     const mainBloks = contentBloks.filter((blok) => !SIDEBAR_COMPONENTS.includes(blok.component));
 
+    // Storyblok hat kein eigenes SEO-Feld für Artikel - Description wird daher
+    // aus dem ersten Text-Blok des Contents abgeleitet.
+    const firstTextBlok = contentBloks.find((blok) => blok.component === "Text" && blok.InfoText);
+    const articleDescription = extractPlainText(firstTextBlok?.InfoText) ||
+        `${story.name} – ein Artikel von Studio Manuel Rau.`;
+    const articleImage = story.content?.Header?.filename;
+    const articlePath = `articles/${slug || ''}`;
+
+    const articleJsonLd = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: story.name,
+        description: articleDescription,
+        image: articleImage || undefined,
+        datePublished: informationBlockBlok?.Datum || story.first_published_at || undefined,
+        author: {
+            "@type": "Person",
+            name: "Manuel Rau",
+        },
+        publisher: {
+            "@type": "Organization",
+            name: "Studio Manuel Rau",
+        },
+        mainEntityOfPage: `${SITE_URL}/${activeLang}/${articlePath}`,
+    };
+
+    const breadcrumbJsonLd = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/${lang}` },
+            { "@type": "ListItem", position: 2, name: story.name, item: `${SITE_URL}/${lang}/${articlePath}` },
+        ],
+    };
+
     return (
         <>
             <GlobalStyle/>
+            <SEO
+                lang={activeLang}
+                routePath={articlePath}
+                title={`${story.name} | Studio Manuel Rau`}
+                description={articleDescription}
+                image={articleImage}
+                type="article"
+                jsonLd={[articleJsonLd, breadcrumbJsonLd]}
+            />
             <Header/>
             <Breadcrumb items={[
                 { label: "Home", to: `/${lang}` },

@@ -19,7 +19,8 @@ import {FooterContainer, GlobalStyle} from "../../styles.js";
 import { animate, stagger  } from "motion"
 import {useParams} from "react-router-dom";
 import {useStoryblokfetch} from "../../Hook/useStoryblokfetch.jsx";
-import {Helmet} from "react-helmet-async";
+import SEO from "../../Components/SEO/index.jsx";
+import { SITE_URL } from "../../lib/seo.js";
 
 
 
@@ -68,15 +69,25 @@ const About = () => {
 
     const content = story?.content.body[1].OverviewComponent
 
+    const personJsonLd = {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        name: "Manuel Rau",
+        jobTitle: "UX/UI & Motion Designer",
+        url: `${SITE_URL}/${activeLang}/about`,
+        description: "Freelance UX/UI & Motion Designer aus Deutschland – Branding, App-Design und Motion Concepts für Agenturen und Startups.",
+    };
+
        return (
            <>
                <GlobalStyle />
-               <Helmet>
-                   <title>Studio Manuel Rau – UX/UI & Motion Design | Freelance Designer</title>
-                   <meta name="description"
-                         content="Manuel Rau – Freelance UX/UI & Motion Designer aus Deutschland. Branding, App-Design und Motion Concepts für Agenturen und Startups."
-                   />
-               </Helmet>
+               <SEO
+                   lang={activeLang}
+                   routePath="about"
+                   title="Über Manuel Rau – UX/UI & Motion Designer | Studio Manuel Rau"
+                   description="Lerne Manuel Rau kennen: Freelance UX/UI & Motion Designer mit Fokus auf Branding, App-Design und Motion Concepts für Agenturen und Startups."
+                   jsonLd={personJsonLd}
+               />
                <Wrapper>
 
                    <Header/>

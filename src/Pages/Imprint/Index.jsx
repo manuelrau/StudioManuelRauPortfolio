@@ -6,6 +6,7 @@ import {Container, TextPart} from "./styles.js";
 import { render } from "storyblok-rich-text-react-renderer";
 import {useParams} from "react-router-dom";
 import {useStoryblokfetch} from "../../Hook/useStoryblokfetch.jsx";
+import SEO from "../../Components/SEO/index.jsx";
 
 function Imprint ()  {
 
@@ -21,6 +22,12 @@ function Imprint ()  {
     return(
         <>
             <GlobalStyle />
+            <SEO
+                lang={activeLang}
+                routePath="imprint"
+                title="Impressum – Studio Manuel Rau"
+                description="Impressum und rechtliche Angaben von Studio Manuel Rau."
+            />
             <Header />
 
             <Container>

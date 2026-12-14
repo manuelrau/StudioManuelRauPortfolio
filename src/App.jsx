@@ -1,15 +1,13 @@
 import { Outlet } from 'react-router-dom'
 import './App.css'
-import {HelmetProvider} from "react-helmet-async";
 
+// HelmetProvider wird bereits einmal global in main.jsx um den Router gelegt,
+// ein zweiter Provider hier ist redundant.
 function App() {
 
   return (
     <>
-        <HelmetProvider>
-            <Outlet />
-        </HelmetProvider>
-
+        <Outlet />
     </>
   )
 }

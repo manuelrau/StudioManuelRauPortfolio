@@ -7,6 +7,7 @@ import {Tags, Wrapper, IndexWrapper, Imagehover, SkeletonLine} from "./styles.js
 
 import { getDataByVersion } from "../../Services/fetchingAPI.js"
 import {useStoryblokfetch} from "../../Hook/useStoryblokfetch.jsx";
+import SEO from "../../Components/SEO/index.jsx";
 
 function Index () {
 
@@ -38,6 +39,12 @@ function Index () {
     return (
         <>
             <GlobalStyle />
+            <SEO
+                lang={activeLang}
+                routePath="index"
+                title="Projekte & Artikel – Studio Manuel Rau"
+                description="Übersicht aller Projekte und Artikel von Manuel Rau – UX/UI & Motion Design, Branding und App-Design für Agenturen und Startups."
+            />
             <Header />
             <IndexWrapper>
                 {isReady
