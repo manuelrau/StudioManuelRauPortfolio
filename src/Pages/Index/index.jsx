@@ -9,6 +9,8 @@ import { getDataByVersion } from "../../Services/fetchingAPI.js"
 import {useStoryblokfetch} from "../../Hook/useStoryblokfetch.jsx";
 import SEO from "../../Components/SEO/index.jsx";
 
+const formatDate = (datum) => new Date(datum).getFullYear();
+
 function Index () {
 
     // Sprache
@@ -55,7 +57,10 @@ function Index () {
                                 {t.name}
                             </Link>
                             <Imagehover className="ImageHover" src={t.img} alt="" />
-                            <Tags>{t.tags.join(', ')}</Tags>
+                            <Tags>
+                                {t.date && `${formatDate(t.date)} · `}
+                                {t.tags.join(', ')}
+                            </Tags>
                         </Wrapper>
                     ))
                     // Platzhalter während des Ladens, damit das Layout nicht springt

@@ -14,12 +14,19 @@ export const getDataByVersion = async (uuids, version) => {
             by_uuids: uuids.join(","),
             per_page: 100,
         });
-        return res.data.stories.map((story) => ({
-            name: story.name,
-            tags: story.tag_list,
-            slug: story.full_slug,
-            img: story.content.Header.filename,
-        }));
+        return res.data.stories.map((story) => {
+            const informationBlock = story.content?.Content?.find(
+                (blok) => blok.component === "Information Block"
+            );
+
+            return {
+                name: story.name,
+                tags: story.tag_list,
+                slug: story.full_slug,
+                img: story.content.Header.filename,
+                date: informationBlock?.Datum,
+            };
+        });
     } catch (err) {
         console.error("Fehler beim Laden der Artikel:", err);
         return [];
