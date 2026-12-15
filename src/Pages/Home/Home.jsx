@@ -12,11 +12,11 @@ import SEO from "../../Components/SEO/index.jsx";
 import { SITE_URL } from "../../lib/seo.js";
 
 function Home() {
-    const story = useStoryblok("home", { version: "draft" });
-
     // Sprache
     const { lang } = useParams();
     const activeLang = lang === "de" ? "de-de" : (lang || "en");
+
+    const story = useStoryblok("home", { version: "draft", language: activeLang });
 
     const personJsonLd = {
         "@context": "https://schema.org",
