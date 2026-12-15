@@ -7,10 +7,10 @@ export const Wrapper = styled.div`
     
     padding: 0 20px 0 20px;
     
-    @media (max-height: 768px) {
-    
+    @media (max-width: 768px) {
+
         padding: 0 10px 0 10px;
-}
+    }
     
     @media(max-width: 480px) {
         padding: 0 5px 0 5px;
@@ -32,7 +32,12 @@ export const Section = styled.section`
     max-width: 85%;
     gap: 10%;
     margin: 20px 0 75px 0;
-    
+
+    @media (max-width: 1024px) {
+        max-width: 100%;
+        gap: 5%;
+    }
+
     @media (max-width: 768px) {
         grid-template-columns: repeat(1, 1fr);
         max-width: 100%;
