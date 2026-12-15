@@ -16,7 +16,7 @@ function Home() {
     const { lang } = useParams();
     const activeLang = lang === "de" ? "de-de" : (lang || "en");
 
-    const story = useStoryblok("home", { version: "draft", language: activeLang });
+    const story = useStoryblok("home", { version: "published", language: activeLang });
 
     const personJsonLd = {
         "@context": "https://schema.org",
