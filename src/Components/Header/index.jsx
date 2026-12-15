@@ -9,7 +9,8 @@ import {Wrapper,
     MenuDesktop,
     Burger,
     Close,
-    Button
+    Button,
+    ContactRow
 } from './styles.js'
 import useWindowSize  from "../../Hook/useWindowSize.jsx"
 import {useStoryblokfetch} from "../../Hook/useStoryblokfetch.jsx";
@@ -145,6 +146,19 @@ const HeaderBox = () => {
 
             <Menu isOpen={isOpen} >
 
+                <ContactRow>
+                    {story.content?.Body[0].Phone && (
+                        <a className="LinkNameHeader" href={`tel:${story.content.Body[0].Phone}`}>
+                            {story.content.Body[0].Phone}
+                        </a>
+                    )}
+
+                    {story.content?.Body[0].email && (
+                        <a className="LinkNameHeader" href={`mailto:${story.content.Body[0].email}`}>
+                            {story.content.Body[0].email}
+                        </a>
+                    )}
+                </ContactRow>
 
                 <Link
                     to={`/${lang}/${linkHome.split('/').pop()}`}
@@ -162,7 +176,7 @@ const HeaderBox = () => {
                     {story.content?.Body[0].About}
                 </Link>
 
-                <Button onClick={toggleTheme} >
+                <Button onClick={toggleTheme} $mobile>
                     {theme === 'dark' ? 'LIGHT' : 'DARK'}
                 </Button>
 

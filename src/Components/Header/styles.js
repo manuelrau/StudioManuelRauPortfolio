@@ -258,6 +258,22 @@ export const Menu = styled.div`
   }
 `;
 
+export const ContactRow = styled.div`
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding-top: 20px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 16px;
+
+    a.LinkNameHeader {
+        font-size: 16px;
+    }
+`;
+
 export const Navigation = styled.nav.attrs(() => ({
 
 }))`
@@ -280,7 +296,7 @@ export const Navigation = styled.nav.attrs(() => ({
 
 export const Button = styled.button`
     border: none;
-    color: #000;
+    color: ${({ $mobile }) => ($mobile ? 'var(--color-text-link)' : '#000')};
     font-size: 0.9rem;
     background: rgba(251, 251, 251, 0.25);
     padding: 5px 10px;
